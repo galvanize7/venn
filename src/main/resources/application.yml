@@ -1,0 +1,28 @@
+spring:
+  application:
+    name: home-task
+  main:
+    web-application-type: none
+  datasource:
+    url: jdbc:h2:mem:hometaskdb;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  sql:
+    init:
+      mode: always
+
+app:
+  input-file: input.txt
+  output-file: output.txt
+  runner:
+    enabled: true
+
+logging:
+  level:
+    root: WARN
+    ca.venn.hometask: INFO

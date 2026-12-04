@@ -1,4 +1,4 @@
-CREATE TABLE IF NOT EXISTS fund_loads (
+CREATE TABLE IF NOT EXISTS funds(
     customer_id VARCHAR(64) NOT NULL,
     load_id VARCHAR(64) NOT NULL,
     amount DECIMAL(19, 4) NOT NULL,
@@ -10,4 +10,4 @@ CREATE TABLE IF NOT EXISTS fund_loads (
 );
 
 CREATE INDEX IF NOT EXISTS idx_fund_loads_customer_week
-    ON fund_loads (customer_id, week_start_date, accepted);
+    ON funds(customer_id, week_start_date, accepted);

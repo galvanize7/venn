@@ -1,4 +1,4 @@
-package ca.venn.hometask.service;
+package ca.venn.hometask.service.rule;
 
 import java.math.BigDecimal;
 

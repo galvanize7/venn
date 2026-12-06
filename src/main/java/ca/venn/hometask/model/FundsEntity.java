@@ -7,7 +7,7 @@ import java.time.LocalDate;
 
 @Entity
 @Table(name = "funds")
-public class FundLoadEntity {
+public class FundsEntity {
 
     @EmbeddedId
     private FundLoadId id;
@@ -27,10 +27,10 @@ public class FundLoadEntity {
     @Column(nullable = false)
     private boolean accepted;
 
-    protected FundLoadEntity() {}
+    protected FundsEntity() {}
 
-    public FundLoadEntity(FundLoadId id, BigDecimal amount, Instant loadTime,
-                          LocalDate loadDate, LocalDate weekStartDate, boolean accepted) {
+    public FundsEntity(FundLoadId id, BigDecimal amount, Instant loadTime,
+                       LocalDate loadDate, LocalDate weekStartDate, boolean accepted) {
         this.id = id;
         this.amount = amount;
         this.loadTime = loadTime;

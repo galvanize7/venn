@@ -58,7 +58,7 @@ public class FileProcessorRunner implements CommandLineRunner {
             logger.error("Input resource not found at {}. Skipping file processing.", inputResource.getDescription());
             return;
         }
-        logger.info("Processing file at {}.", inputResource.getDescription());
+        logger.info("Started processing file at {}.", inputResource.getDescription());
         try (BufferedReader reader = new BufferedReader(
                 new InputStreamReader(inputResource.getInputStream(), StandardCharsets.UTF_8));
              BufferedWriter writer = Files.newBufferedWriter(outputPath, StandardCharsets.UTF_8)) {
@@ -82,7 +82,7 @@ public class FileProcessorRunner implements CommandLineRunner {
                     logger.error("Failed to process currentLine {}: {}", lineNumber, currentLine, e);
                 }
             }
-            logger.info("Successfully processed {} lines. Results are available in output.txt file", lineNumber);
+            logger.info("Completed processed {} lines. Results are available in output.txt file", lineNumber);
         }
     }
 }

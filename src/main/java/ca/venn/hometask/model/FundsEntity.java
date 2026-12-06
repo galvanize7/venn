@@ -5,6 +5,9 @@ import java.math.BigDecimal;
 import java.time.Instant;
 import java.time.LocalDate;
 
+/**
+ * Persistence entity recording a customer fund-load attempt and its acceptance outcome.
+ */
 @Entity
 @Table(name = "funds")
 public class FundsEntity {

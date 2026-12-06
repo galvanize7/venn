@@ -44,5 +44,4 @@ public class FundsEntity {
 
     public BigDecimal getAmount() { return amount; }
     public LocalDate getLoadDate() { return loadDate; }
-    public boolean isAccepted() { return accepted; }
 }

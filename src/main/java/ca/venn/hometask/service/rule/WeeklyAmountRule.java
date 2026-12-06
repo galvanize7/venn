@@ -1,6 +1,5 @@
 package ca.venn.hometask.service.rule;
 
-import ca.venn.hometask.service.CustomerVelocityContext;
 import org.springframework.stereotype.Component;
 import java.math.BigDecimal;
 

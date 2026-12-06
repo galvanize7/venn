@@ -2,6 +2,7 @@ package ca.venn.hometask.service;
 
 import ca.venn.hometask.model.*;
 import ca.venn.hometask.repository.FundLoadRepository;
+import ca.venn.hometask.service.rule.CustomerVelocityContext;
 import ca.venn.hometask.service.rule.VelocityRule;
 import org.jspecify.annotations.NonNull;
 import org.slf4j.Logger;

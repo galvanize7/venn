@@ -20,6 +20,9 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Optional;
 
+/**
+ * Command-line runner that streams NDJSON load attempts and writes accepted or declined results.
+ */
 @Component
 @ConditionalOnProperty(name = "app.runner.enabled", havingValue = "true", matchIfMissing = true)
 public class FileProcessorRunner implements CommandLineRunner {
@@ -43,6 +46,12 @@ public class FileProcessorRunner implements CommandLineRunner {
         this.outputPath = Path.of(outputFile);
     }
 
+    /**
+     * Streams JSON load attempts from the input resource and writes results to the output file.
+     *
+     * @param args command-line arguments passed to the application
+     * @throws Exception if opening or writing input/output streams fails
+     */
     @Override
     public void run(String... args) throws Exception {
         if (!inputResource.exists()) {

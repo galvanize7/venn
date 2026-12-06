@@ -17,6 +17,9 @@ import java.time.temporal.TemporalAdjusters;
 import java.util.List;
 import java.util.Optional;
 
+/**
+ * Coordinates idempotency checks, velocity context aggregation, and rule evaluation for fund loads.
+ */
 @Service
 public class VelocityLimitService {
 
@@ -30,6 +33,12 @@ public class VelocityLimitService {
         this.rules = rules;
     }
 
+    /**
+     * Evaluates a fund-load attempt against idempotency rules and daily/weekly velocity limits.
+     *
+     * @param request incoming load attempt payload
+     * @return decision response when newly processed, or empty when a duplicate load is ignored
+     */
     @Transactional
     public Optional<LoadAttemptResponse> processLoadAttempt(LoadAttemptRequest request) {
         FundLoadId compositeId = new FundLoadId(request.customerId(), request.id());

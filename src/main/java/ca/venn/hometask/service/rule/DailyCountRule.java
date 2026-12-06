@@ -4,6 +4,9 @@ import ca.venn.hometask.service.CustomerVelocityContext;
 import org.springframework.stereotype.Component;
 import java.math.BigDecimal;
 
+/**
+ * Enforces the maximum of three accepted fund loads per customer per UTC day.
+ */
 @Component
 public class DailyCountRule implements VelocityRule {
     private static final int MAX_DAILY_LOADS = 3;

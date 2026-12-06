@@ -176,20 +176,12 @@ Executes end-to-end Spring Boot + H2 tests in `ca.venn.hometask.integration.*`:
 ./mvnw test -Dtest=WeeklyAmountRuleTest
 ```
 
-### 5. Run Tests in IntelliJ IDEA
-1. Open the **Project** tool window (`Alt + 1`) and expand `src/test/java/ca/venn/hometask`.
-2. Right-click **`unit`** to run only unit tests, **`integration`** to run only integration tests, or **`ca.venn.hometask`** to run all tests, then select **Run 'Tests in ...'** (`Ctrl + Shift + F10`).
+## Future Improvements & Production Considerations
 
-## Configuration Properties
-
-Configured in `src/main/resources/application.yml`:
-
-| Property | Default | Description |
-|---|---|---|
-| `app.input-file` | `classpath:input.txt` | Input NDJSON resource (`classpath:...` or `file:...`) |
-| `app.output-file` | `output.txt` | Output NDJSON file path written to disk |
-| `app.runner.enabled` | `true` | Enables CLI processing on startup (disabled in `@SpringBootTest`) |
-| `spring.jpa.hibernate.ddl-auto` | `validate` | Validates JPA entity mappings against `schema.sql` at startup |
+- **Concurrency & Atomic Locking:** Add `@Transactional` boundaries and customer/week-level locking or unique constraint conflict handling so concurrent load attempts for the same customer cannot race.
+- **Input & Timestamp Edge Cases:** Skip blank/whitespace lines cleanly in `FileProcessorRunner`, validate malformed JSON/amount payloads explicitly, and derive UTC day and Monday–Sunday week windows strictly from each event's `time` field for out-of-order historical records.
+- **Additional Test Scenarios:** Expand integration coverage for Sunday `23:59:59Z` to Monday `00:00:00Z` UTC week rollovers, duplicate retries of previously declined loads, and malformed NDJSON line resilience.
+- **Observability & Metrics:** Add structured counters for accepted, declined, duplicate, and malformed records alongside logs to simplify production troubleshooting.
 
 ## Troubleshooting
 

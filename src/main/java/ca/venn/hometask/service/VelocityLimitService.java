@@ -43,7 +43,7 @@ public class VelocityLimitService {
         LocalDate loadDate = request.time().atZone(ZoneOffset.UTC).toLocalDate();
         LocalDate weekStartDate = loadDate.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY));
 
-        List<FundLoadEntity> weeklyLoads = repository
+        List<FundsEntity> weeklyLoads = repository
                 .findByIdCustomerIdAndWeekStartDateAndAcceptedTrue(request.customerId(), weekStartDate);
 
         CustomerVelocityContext context = getCustomerVelocityContext(weeklyLoads, loadDate);
@@ -51,19 +51,19 @@ public class VelocityLimitService {
         boolean accepted = amount.compareTo(BigDecimal.ZERO) > 0
                 && rules.stream().allMatch(rule -> rule.isSatisfied(amount, context));
 
-        repository.save(new FundLoadEntity(
+        repository.save(new FundsEntity(
                 compositeId, amount, request.time(), loadDate, weekStartDate, accepted
         ));
 
         return Optional.of(new LoadAttemptResponse(request.id(), request.customerId(), accepted));
     }
 
-    private static @NonNull CustomerVelocityContext getCustomerVelocityContext(List<FundLoadEntity> weeklyLoads, LocalDate loadDate) {
+    private static @NonNull CustomerVelocityContext getCustomerVelocityContext(List<FundsEntity> weeklyLoads, LocalDate loadDate) {
         BigDecimal weeklyTotal = BigDecimal.ZERO;
         BigDecimal dailyTotal = BigDecimal.ZERO;
         int dailyCount = 0;
 
-        for (FundLoadEntity load : weeklyLoads) {
+        for (FundsEntity load : weeklyLoads) {
             weeklyTotal = weeklyTotal.add(load.getAmount());
             if (load.getLoadDate().equals(loadDate)) {
                 dailyTotal = dailyTotal.add(load.getAmount());
